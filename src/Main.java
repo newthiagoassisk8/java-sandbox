@@ -43,6 +43,13 @@
 
     }
     class DeathNote {
+
+        public void write(
+                Human victim
+        ) {
+            write(victim, new HeartAttackStrategy());
+
+        }
         public void write(
                 Human victim,
                 DeathCauseStrategy deathCause
@@ -56,6 +63,8 @@
             );
 
         }
+
+        
     }
 
     interface DeathCauseStrategy {
@@ -84,7 +93,7 @@
             DeathNote ryukDeathNote = new DeathNote();
             h1.describe();
             
-            ryukDeathNote.write(h1,new HeartAttackStrategy());
+            ryukDeathNote.write(h1);
             h1.describe();
 
         }
