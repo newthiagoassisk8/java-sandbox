@@ -35,10 +35,7 @@
 
         @Override
         public String toString() {
-            return "Human{" +
-                    "name='" + name + '\'' +
-                    ", status=" + status +
-                    '}';
+        return "NAME: %s | Status: %s".formatted(name, status);
         }
 
     }
