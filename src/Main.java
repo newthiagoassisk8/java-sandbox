@@ -17,8 +17,12 @@
             this.name = name;
             this.status = status;
         }
-        public void setStatus(Status status) {
+        private void setStatus(Status status) {
             this.status = status;
+        }
+
+        public void die() {
+            this.status = Status.DEAD;
         }
 
         public boolean isAlive() {
@@ -44,7 +48,7 @@
                 DeathCauseStrategy deathCause
         ) {
 
-            victim.setStatus(Status.DEAD);
+            victim.die();
             System.out.printf(
                     "%s | Cause of death: %s%n",
                     victim,
@@ -79,8 +83,10 @@
             Human h1 = new Human("Matsuda", Status.ALIVE);
             DeathNote ryukDeathNote = new DeathNote();
             h1.describe();
+            
             ryukDeathNote.write(h1,new HeartAttackStrategy());
             h1.describe();
 
         }
     }
+
