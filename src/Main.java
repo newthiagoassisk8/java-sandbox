@@ -1,13 +1,34 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-// Online Java Compiler (Editor)
-// Write and run Java online using this editor.
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-    enum Status {
+enum Status {
         ALIVE,
         DEAD,
         UNKOWN
     }
+
+class DeathNoteEntry {
+    private final Human victim;
+    private final DeathCauseStrategy cause;
+    
+    private final LocalDateTime writtenAt;
+
+    public DeathNoteEntry(Human victim, DeathCauseStrategy cause) {
+        this.victim = victim;
+        this.cause = cause;
+        this.writtenAt = LocalDateTime.now();
+    }
+
+    @Override
+public String toString() {
+    return "Victim: %s | Cause: %s | Written at: %s"
+        .formatted(victim.getName(), cause.describe(), writtenAt);
+}
+ 
+    
+    
+}
 
     class Human {
         public String name;
@@ -16,6 +37,9 @@
         public Human(String name, Status status) {
             this.name = name;
             this.status = status;
+        }
+        public String getName() {
+            return name;
         }
         private void setStatus(Status status) {
             this.status = status;
@@ -40,6 +64,7 @@
 
     }
     class DeathNote {
+        private List<DeathNoteEntry> entries = new ArrayList<>();
 
         public void write(
                 Human victim
@@ -47,12 +72,19 @@
             write(victim, new HeartAttackStrategy());
 
         }
+        public void listEntries() {
+        for (DeathNoteEntry entry: entries) {
+            System.out.println(entry);
+        }
+    }
         public void write(
                 Human victim,
                 DeathCauseStrategy deathCause
         ) {
+            DeathNoteEntry entry = new DeathNoteEntry(victim, deathCause);
 
             victim.die();
+            entries.add(entry);
             System.out.printf(
                     "%s | Cause of death: %s%n",
                     victim,
@@ -92,7 +124,9 @@
             
             ryukDeathNote.write(h1);
             h1.describe();
+            ryukDeathNote.listEntries();
 
         }
     }
+
 
