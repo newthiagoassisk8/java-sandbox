@@ -1,3 +1,4 @@
+//TODO: Delegar morte de humano para uma outra thread para estudo de conceito
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
