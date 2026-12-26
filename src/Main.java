@@ -1,40 +1,17 @@
-import java.util.List;
-import java.util.ArrayList;
-
-@FunctionalInterface
-interface NameValidator {
-    boolean validate(String name);
-}
-
-class DeathNote {
-
-    private List<String> victims = new ArrayList<>();
-
-    public void write(String name, NameValidator validator) {
-
-        if (validator.validate(name)) {
-            victims.add(name);
-        } else {
-            System.out.println("Invalid name");
-        }
-    }
-
-    public List<String> list() {
-        return victims;
-    }
-}
+import java.util.function.Predicate;
 
 class Main {
     public static void main(String[] args) {
 
-        DeathNote dn = new DeathNote();
+        Predicate<String> validator = new Predicate<String>() {
 
-        NameValidator validator = name -> name != null && !name.isBlank();
+            @Override
+            public boolean test(String victim) {
+                return !victim.isBlank();
+            }
+        };
 
-        dn.write("Mello", validator);
-        dn.write("", validator);
-        dn.write("Near", validator);
-
-        System.out.println(dn.list());
+        System.out.println(validator.test("Mello"));
+        System.out.println(validator.test(""));
     }
 }
