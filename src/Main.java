@@ -1,8 +1,6 @@
-// TODO: Classe anonima: uma instancia de L Lawliet será criada mas 
-// como ele é o L nao deve ser revelado seu nome verdadeiro na apresentacao
 class Human {
 
-    protected String name;
+    private String name;
 
     public Human(String name) {
         this.name = name;
@@ -18,8 +16,18 @@ class Main {
 
         Human h1 = new Human("Mello");
         Human h2 = new Human("Near");
+        Human h3 = new Human("L Lawliet") {
+        private static final String CODENAME = "L";
+
+            @Override
+            public void greet() {
+            System.out.println("My name is %s ".formatted(CODENAME));
+            }
+
+        };
 
         h1.greet();
         h2.greet();
+        h3.greet();
     }
 }
