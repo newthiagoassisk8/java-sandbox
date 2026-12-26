@@ -1,18 +1,9 @@
-// TODO: Eliminar classe verbosa e trocar por uma expressao lambda
 import java.util.List;
 import java.util.ArrayList;
 
 @FunctionalInterface
 interface NameValidator {
     boolean validate(String name);
-}
-
-class DefaultNameValidator implements NameValidator {
-
-    @Override
-    public boolean validate(String name) {
-        return name != null && !name.isBlank();
-    }
 }
 
 class DeathNote {
@@ -38,7 +29,7 @@ class Main {
 
         DeathNote dn = new DeathNote();
 
-        NameValidator validator = new DefaultNameValidator();
+        NameValidator validator = name -> name != null && !name.isBlank();
 
         dn.write("Mello", validator);
         dn.write("", validator);
