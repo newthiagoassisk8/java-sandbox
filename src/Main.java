@@ -1,3 +1,4 @@
+// TODO: Entender melhor Generics
 import java.util.function.Predicate;
 
 class Calculator {
