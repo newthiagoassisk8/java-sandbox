@@ -1,33 +1,18 @@
-class Human {
+import java.util.function.Predicate;
 
-    private String name;
+class Calculator {
 
-    public Human(String name) {
-        this.name = name;
-    }
-
-    public void greet() {
-        System.out.println("My name is " + name);
+    static boolean validarIdade(Integer idade)  {
+        return idade >= 18;
+    
     }
 }
 
 class Main {
+
     public static void main(String[] args) {
 
-        Human h1 = new Human("Mello");
-        Human h2 = new Human("Near");
-        Human h3 = new Human("L Lawliet") {
-        private static final String CODENAME = "L";
-
-            @Override
-            public void greet() {
-            System.out.println("My name is %s ".formatted(CODENAME));
-            }
-
-        };
-
-        h1.greet();
-        h2.greet();
-        h3.greet();
+    Predicate<Integer> ehMaiorDeIdade = Calculator::validarIdade;
+       System.out.println(ehMaiorDeIdade.test(18));
     }
 }
