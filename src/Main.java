@@ -1,49 +1,51 @@
-import java.util.function.Predicate;
-import java.util.ArrayList;
 import java.util.List;
-// Generics permite parametrizar tipos de dados, delegando
-// ao consumidor da classe a definição do tipo utilizado
-class DeathNote<T> {
-    private List<T> victims = new ArrayList<>();
+import java.util.ArrayList;
 
-    public void write (T victim) {
-        victims.add(victim);
-    }
-
-    public List<T> list() {
-        return victims;
-    }
-
-}
 class Human {
-    String name;
 
-    Human(String name) {
+    private final String name;
+
+    public Human(String name) {
         this.name = name;
     }
-}
 
-class Main {
-      public static void main(String[] args) {
-
-        // Ao declarar dn1 com String como argumento de tipo,
-// o método write() passa a aceitar apenas valores do tipo String.
-        DeathNote<String> dn1 = new DeathNote<>();
-        dn1.write("Mello");
-        dn1.write("Near");
-
-// Ao declarar dn2 com Human como argumento de tipo,
-// o método write() passa a aceitar objetos do tipo Human
-// ou de suas subclasses.
-        DeathNote<Human> dn2 = new DeathNote<>();
-        dn2.write(new Human("Light"));
-
-        dn2.write(new Human("Misa"));
-
-        System.out.println(dn1.list());
-
-        dn2.list().forEach(human -> System.out.println(human.name));
+    public String getName() {
+        return name;
     }
 }
 
-// Generics é, essencialmente, a parametrização de tipos de dados. Você delega a escolha do tipo ao consumidor, sem abrir mão da segurança de tipos oferecida pelo compilador.
+class DeathNote {
+
+    private final List<Human> victims = new ArrayList<>(
+        List.of(
+            new Human("Light"),
+            new Human("Mello"),
+            new Human("L")
+        )
+    );
+
+    public Human findHuman(String name) {
+
+        for (Human human : victims) {
+            if (human.getName().equals(name)) {
+                return human;
+            }
+        }
+
+        return null;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        DeathNote dn = new DeathNote();
+
+        Human h1 = dn.findHuman("Light");
+        Human h2 = dn.findHuman("Matsuda");
+
+        System.out.println(h1.getName());
+        System.out.println(h2.getName());
+    }
+}
