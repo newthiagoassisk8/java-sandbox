@@ -1,5 +1,6 @@
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
 
 class Human {
 
@@ -24,15 +25,15 @@ class DeathNote {
         )
     );
 
-    public Human findHuman(String name) {
+    public Optional<Human> findHuman(String name) {
 
         for (Human human : victims) {
             if (human.getName().equals(name)) {
-                return human;
+                return Optional.of(human);
             }
         }
 
-        return null;
+        return Optional.empty();
     }
 }
 
@@ -42,10 +43,19 @@ public class Main {
 
         DeathNote dn = new DeathNote();
 
-        Human h1 = dn.findHuman("Light");
-        Human h2 = dn.findHuman("Matsuda");
+        Optional<Human> h1 = dn.findHuman("Light");
+        Optional<Human> h2 = dn.findHuman("Matsuda");
 
-        System.out.println(h1.getName());
-        System.out.println(h2.getName());
+        if (h1.isPresent()) {
+            System.out.println(h1.get().getName());
+        } else {
+            System.out.println("Humano não encontrado");
+        }
+
+        if (h2.isPresent()) {
+            System.out.println(h2.get().getName());
+        } else {
+            System.out.println("Humano não encontrado");
+        }
     }
 }
